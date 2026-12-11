@@ -45,14 +45,35 @@
     <a href="mailto:alex@bitandbyte.ca" class="footer-email">alex@bitandbyte.ca</a>
 </footer>
     <script src="scripts.js"></script>
-    <script>
+<script>
+  function esc(s) {
+    return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+  function dress(s) {
+    return esc(s)
+      .replace(/(https?:\/\/\S+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>')
+      .replace(/\[(WORK|HOME)\]/g, '<span class="tag">$1</span>');
+  }
   fetch('weekly.txt?v=' + Date.now())
-    .then(response => {
-      if (!response.ok) throw new Error();
-      return response.text();
-    })
+    .then(r => { if (!r.ok) throw new Error(); return r.text(); })
     .then(text => {
-      document.getElementById('weekly-text').textContent = text;
+      let html = '', inList = false, titleDone = false;
+      text.split('\n').forEach(raw => {
+        const line = raw.trim();
+        const isItem = line.startsWith('- ');
+        if (inList && !isItem) { html += '</ul>'; inList = false; }
+        if (!line || /^=+$/.test(line)) return;
+        if (!titleDone) { html += '<h2>' + dress(line) + '</h2>'; titleDone = true; }
+        else if (line === line.toUpperCase() && /[A-Z]/.test(line)) html += '<h3>' + dress(line) + '</h3>';
+        else if (isItem) {
+          if (!inList) { html += '<ul>'; inList = true; }
+          const sub = raw.search(/\S/) > 0 ? ' class="sub"' : '';
+          html += '<li' + sub + '>' + dress(line.slice(2)) + '</li>';
+        }
+        else html += '<p>' + dress(line) + '</p>';
+      });
+      if (inList) html += '</ul>';
+      document.getElementById('weekly-text').innerHTML = html;
     })
     .catch(() => {
       document.getElementById('weekly-text').textContent = 'Could not load update.';
