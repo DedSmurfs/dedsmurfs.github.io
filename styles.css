@@ -180,7 +180,7 @@ body {
 
 /* ---------- Weekly digest ---------- */
 
-#weekly-text {
+.weekly-text {
     position: relative;
     z-index: 1;
     width: calc(100% - 4rem);                /* same side spacing as the section above */
@@ -199,13 +199,13 @@ body {
     font-size: 1rem;
 }
 
-#weekly-text h2 {
+.weekly-text h2 {
     font-size: 1.6rem;
     color: var(--orange);
     margin-bottom: 0.25rem;
 }
 
-#weekly-text h3 {
+.weekly-text h3 {
     font-family: var(--font-mono);
     font-size: 0.95rem;
     color: var(--orange);
@@ -214,33 +214,33 @@ body {
     border-bottom: 2px solid var(--deep-blue);
 }
 
-#weekly-text p {
+.weekly-text p {
     opacity: 0.9;
     margin: 0.5rem 0;
 }
 
-#weekly-text ul {
+.weekly-text ul {
     margin: 0.5rem 0;
     padding-left: 1.25rem;
 }
 
-#weekly-text li {
+.weekly-text li {
     margin: 0.5rem 0;
     opacity: 0.9;
 }
 
-#weekly-text li::marker {
+.weekly-text li::marker {
     color: var(--orange);
 }
 
-#weekly-text li.sub {
+.weekly-text li.sub {
     margin: 0.2rem 0 0.2rem 1.25rem;
     list-style: circle;
     font-size: 0.9rem;
     opacity: 0.7;
 }
 
-#weekly-text a {
+.weekly-text a {
     color: var(--orange);
     text-decoration: none;
     border-bottom: 1px dotted var(--orange);
@@ -248,12 +248,12 @@ body {
     transition: var(--ease);
 }
 
-#weekly-text a:hover {
+.weekly-text a:hover {
     color: var(--lavender);
     border-bottom-color: var(--lavender);
 }
 
-#weekly-text .tag {
+.weekly-text .tag {
     display: inline-block;
     font-family: var(--font-mono);
     font-size: 0.75rem;
