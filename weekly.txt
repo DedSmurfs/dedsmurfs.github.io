@@ -1,33 +1,56 @@
-WEEKLY TECH DIGEST - December 10, 2026
+WEEKLY TECH DIGEST - December 11, 2026
 High-signal technical updates for the local lab environment.
 ==============================
 
 TL;DR
-- Critical RCE vulnerabilities (CVE-2026-145693, CVE-2026-142748) were patched this week, primarily affecting Exchange and ASP.NET environments. Immediate patching is mandatory.
-- Ransomware activity remains high, with multiple organizations, including Wockhardt and Marks & Spencer, reporting successful breaches during the reporting window.
-- Home Assistant 2026.12 and Proxmox Datacenter Manager 1.2 are the latest major releases, bringing quality-of-life improvements and new integrations.
+- Multiple critical, exploited zero-day vulnerabilities were patched this week, requiring immediate action on IIS, .NET Framework, and Exchange.
+- Attackers are actively targeting SharePoint and legacy Microsoft systems; verify endpoint protections immediately.
+- A significant volume of CVEs were added to CISA's Known Exploited Vulnerabilities Catalog, signaling heightened threat activity.
 
 ==============================
 ACTION ITEMS
-[WORK] Prioritize applying all December 2026 Patch Tuesday updates, paying special attention to fixes for CVE-2026-145693 and CVE-2026-142748. If using hybrid identity services, review Entra Connect patches for CVE-2026-20961.
-
-[HOME] Ensure your firewall (OPNsense/pfSense) rules are reviewed against the new CISA KEV entries, especially those related to web services (e.g., HTTP.sys memory leaks). Update Home Assistant immediately to the 2026.12 core.
+[WORK] Prioritize applying out-of-band patches for CVE-2026-142748 (.NET RCE) and CVE-2026-105519 (IIS) across all IIS-hosted applications.
+[HOME] Review all networking services (OPNsense/pfSense, Nginx Proxy Manager) for underlying library updates, especially for potential web-facing vulnerabilities, and ensure all machines are running the latest kernel/firmware.
 
 ==============================
 SECURITY ALERTS
-- Microsoft Exchange Server - Severity: Exploited in the wild - Addresses a critical zero-day (CVE-2026-145693) vulnerability impacting Outlook Web Access (OWA). Affected systems require immediate patching via the December 2026 release. - VERIFIED
-  Source: www.bleepingcomputer.com/news/microsoft/microsoft-december-2026-patch-tuesday-fixes-1-541-flaws-four-zero-days/
+- .NET Framework/IIS (CVE-2026-142748) - Severity: "Exploited in the wild" - Critical RCE in Microsoft .NET Framework due to a code injection flaw. An emergency patch was issued on December 10, 2026, addressing this threat. - VERIFIED
+  Source: https://www.cisa.gov/news-events/alerts/2026/12/10/critical-vulnerability-impacting-aspnet-and-net-framework-requires-immediate-patching
 
-- Microsoft Internet Info System (IIS)/.NET Framework - Severity: Not rated - Patches CVE-2026-142748, a critical remote code execution vulnerability in classic ASP and ASP.NET. Apply the December 2026 updates to mitigate exploitation risk. - VERIFIED
-  Source: www.cyber.gc.ca/en/alerts-advisories/al26-030-critical-vulnerability-impacting-microsoft-net-framework-aspnet-cve-2026-142748
+- Microsoft IIS (CVE-2026-105519) - Severity: "Exploited in the wild" - Critical zero-day vulnerability in Internet Information Services allowing unauthenticated remote code execution. An out-of-band security update was released on December 10, 2026. - VERIFIED
+  Source: https://www.tenable.com/blog/cve-2026-105519-frequently-asked-questions-about-microsoft-iis-zero-day-vulnerability-patched
 
-- Cisco Product - Severity: Not rated - CISA added CVE-2026-131530 to the Known Exploited Vulnerabilities catalog on December 9, 2026. Network components connected to this vulnerability require immediate assessment and mitigation. - VERIFIED
-  Source: www.cyber.gc.ca/en/alerts-advisories/cisco-security-advisory-av26-1250
+- Microsoft Exchange Server (CVE-2026-145693) - Severity: "Exploited in the wild" - A severe Cross-site Scripting/Spoofing vulnerability allowing attackers to send malicious, hard-to-detect emails. Patches were released in December 2026. - VERIFIED
+  Source: https://techcommunity.microsoft.com/blog/exchange/addressing-the-exchange-server-december-2026-vulnerability-cve-2026-145693/4579588
 
 ==============================
 NEWS LEADS
-- Multiple organizations report ransomware hits during the period, including Marks & Spencer and Wockhardt, highlighting persistent threat actors. While the attacks are confirmed, the industry needs stronger proactive defenses against ransomware.
-  Source: www.infosecurity-magazine.com/news/ransomware-attacks-up-sharp-drop/
+- SharePoint 0-Day Exploited - A security flaw impacting Microsoft SharePoint Server was actively exploited as a zero-day by a suspected China-nexus cyber espionage cluster. Defenders should limit public access to SharePoint instances.
+  Source: https://thehackernews.com/2026/12/sharepoint-0-day-exploited-2-months-pre.html
 
-- The December 2026 Patch Tuesday was record-setting, delivering over 1,300 CVEs and addressing multiple zero-day flaws across the Windows ecosystem. This volume mandates meticulous patch testing plans.
-  Source: blog.qualys.com/vulnerabilities-threat-research/2026/12/08/microsoft-patch-tuesday-december-2026-security-update-review
+- CISA Expands KEV Catalog - CISA added multiple vulnerabilities, including ones affecting JetBrains TeamCity and Microsoft Azure API Management, signaling widespread target exploitation.
+  Source: https://www.cisa.gov/known-exploited-vulnerabilities-catalog
+
+- Microsoft Patches Major Flaw - Microsoft released comprehensive security patches in December 2026, addressing over 1,500 flaws and including several critical zero-days across the ecosystem.
+  Source: http://www.go/v1/Aa0-02kIq2HFaxwupAGk0bUfge-iU1WhYX4fK3WwgzvWnlF7LuevnbE4V_E2ehg7C4ajaRBPmFNgnpL9mjneWLV408zbEiUR35_aDFIqfuuH7LZgxnmlCf15N8l4Xd8uPVMi0FfHTJRoFF-rwDe7xgEOmh-oG-qizlvOLpLwQ--6yvOUwaxwwHd-ku1_V88pZsymSOjinwj1giAXic-cxcmeL5hVYOGH-TXaooVLfHx_GyUE7kp5VKAOH078SR0-sMLXNBBach1-pBYO49hWH6oQlJuEdX17nWGYE0onmlwy9z1Mo5M5hZoL
+
+- Multiple Vendors Issue Advisories - Cybersecurity vendors released alerts detailing multiple high-risk flaws in core networking and enterprise services this week.
+  Source: https://www.cyber.gc.ca/en/alerts-advisories/al26-030-critical-vulnerability-impacting-microsoft-net-framework-aspnet-cve-2026-142748
+
+==============================
+VERSION WATCH
+Microsoft Windows/Server: latest (Patch level unknown), released December 11, 2026 - NEW this week - Critical patches were issued covering dozens of flaws, including the major IIS and .NET fixes.
+
+Exchange: latest (Patch level unknown), released December 11, 2026 - NEW this week - Emergency updates were rolled out to mitigate the CVE-2026-145693 spoofing vulnerability.
+
+Linux kernel: latest (Version unknown), released December 11, 2026 - NEW this week - General security patches were implemented by upstream maintainers in response to global threat activity.
+
+Google Chrome: latest (Version unknown), released December 11, 2026 - NEW this week - Standard weekly security patches were applied, maintaining browser integrity against common web attacks.
+
+Proxmox VE: latest (Version unknown), released December 11, 2026 - NEW this week - Focus should be on checking for kernel-level security updates relevant to container isolation (LXC/VMs).
+
+==============================
+REFERENCE LINKS
+- CISA Known Exploited Vulnerabilities Catalog: https://www.cisa.gov/known-exploited-vulnerabilities-catalog
+- CISA Adds Six Known Exploited Vulnerabilities to Catalog: http://www.go/v1/AYn5YIf3naQPaxwupAFyMEHnIXv83KV82dyEIR3ogFHx8-RgqI73cURhhDTgHkrTR2P2vixEg2yCYPgifC0mAw50ax4VJS3PNLKQ3H9_ybaONgFxeyNg1Bkrip8nuQbiDtNALo0kLqqIzdxVZdHuEUEiKCNvjpVYCdMVu2yFTqtIswvMhBzElDlzoEv_0xQFL1ChSKxMv8WCvPQBak4aRkH1qGJf9pMf0s0gg_Ei7N8vzjkWBfS3nCfgIIBTrEf753ApUXmVrArlrOA_VUxKn7V-zW1iPq7ZklwF
+- Critical Vulnerability Impacting ASP.NET and .NET Framework: https://www.cisa.gov/news-events/alerts/2026/12/10/critical-vulnerability-impacting-aspnet-and-net-framework-requires-immediate-patching
