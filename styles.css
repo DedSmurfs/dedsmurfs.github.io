@@ -50,10 +50,9 @@ body {
     margin: 0 auto;
     padding: 4rem 2rem;
     display: grid;
-    grid-template-columns: minmax(0, 1fr);   /* one column: photo on top, text below */
-    justify-items: center;
-    gap: 2.5rem;
-    text-align: center;
+    grid-template-columns: 1fr 1.2fr;        /* photo left, bio right */
+    align-items: center;
+    gap: 4rem;
 }
 
 /* ---------- Photo ---------- */
@@ -90,7 +89,8 @@ body {
     width: 100%;
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: flex-start;
+    padding-left: 2rem;
 }
 
 .about-section h1 {
@@ -122,7 +122,7 @@ body {
 
 .skills {
     display: flex;
-    justify-content: center;
+    justify-content: flex-start;
     gap: 0.5rem;
     margin-top: 1.5rem;
     flex-wrap: wrap;
@@ -147,7 +147,6 @@ body {
 
 /* ---------- Social links ---------- */
 
-.social-links { justify-content: center !important; width: 100%; }
 
 .social-link {
     display: flex; align-items: center; justify-content: center;
@@ -184,9 +183,9 @@ body {
 #weekly-text {
     position: relative;
     z-index: 1;
-    width: 100%;
-    max-width: 900px;
-    margin: 3rem auto;                       /* space above and below the digest */
+    width: calc(100% - 4rem);                /* same side spacing as the section above */
+    max-width: 1136px;                       /* lines up with the photo + bio row */
+    margin: 0 auto 4rem;
     padding: 2rem 2.5rem;
     text-align: left;
     background: var(--panel-soft);
@@ -337,16 +336,25 @@ body {
     html, body { overflow-x: hidden; }
 
     .container {
+        grid-template-columns: minmax(0, 1fr);
         gap: 2rem;
         padding: 3rem 1rem;
+        justify-items: center;
+        text-align: center;
     }
+
+    .photo-section { justify-content: center; }
+    .about-section { align-items: center; padding-left: 0; }
+    .skills { justify-content: center; }
+    .social-links { justify-content: center !important; width: 100%; }
 
     .photo-frame { width: 250px; height: 250px; }
 
     .about-section h1 { font-size: 2rem; }
 
     #weekly-text {
-        margin: 2rem auto;
+        width: calc(100% - 2rem);
+        margin: 0 auto 3rem;
         padding: 1.5rem 1.25rem;
     }
 
