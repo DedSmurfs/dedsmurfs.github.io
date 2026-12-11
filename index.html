@@ -31,6 +31,7 @@
                 <span class="skill-tag">Computer Nerd</span>
                 <span class="skill-tag">Music Lover</span>
             </div>
+            <div id="weekly-text">Loading…</div>
 
             <div class="social-links" style="display: flex; gap: 1.5rem; margin-top: 2rem; padding-top: 1.5rem; border-top: 2px solid var(--deep-blue);">
                 <a href="https://github.com/DedSmurfs" target="_blank" class="social-link">🐙</a>
@@ -44,5 +45,18 @@
     <a href="mailto:alex@bitandbyte.ca" class="footer-email">alex@bitandbyte.ca</a>
 </footer>
     <script src="scripts.js"></script>
+    <script>
+  fetch('weekly.txt?v=' + Date.now())
+    .then(response => {
+      if (!response.ok) throw new Error();
+      return response.text();
+    })
+    .then(text => {
+      document.getElementById('weekly-text').textContent = text;
+    })
+    .catch(() => {
+      document.getElementById('weekly-text').textContent = 'Could not load update.';
+    });
+</script>
 </body>
 </html>
