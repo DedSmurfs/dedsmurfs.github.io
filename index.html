@@ -46,12 +46,15 @@
 </footer>
     <script src="scripts.js"></script>
 <script>
-  function esc(s) {
-    return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+   function esc(s) {
+    return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
   function dress(s) {
     return esc(s)
-      .replace(/(https?:\/\/\S+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>')
+      .replace(/\b((?:https?:\/\/|www\.)\S+|[a-z0-9-]+(?:\.[a-z0-9-]+)+\/\S*)/gi, url => {
+        const href = url.startsWith('http') ? url : 'https://' + url;
+        return '<a href="' + href + '" target="_blank" rel="noopener">' + url + '</a>';
+      })
       .replace(/\[(WORK|HOME)\]/g, '<span class="tag">$1</span>');
   }
   fetch('weekly.txt?v=' + Date.now())
