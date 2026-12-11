@@ -246,6 +246,64 @@ body {
     .social-links { justify-content: center !important; width: 100%; }
 }
 
+/* ===== Weekly digest section ===== */
+#weekly-text {
+  max-width: 800px;
+  margin: 2em auto;
+  padding: 1.5em;
+  border: 1px solid rgba(128, 128, 128, 0.3);
+  border-radius: 8px;
+  line-height: 1.6;
+}
+
+#weekly-text h2 {
+  margin-top: 0;
+  margin-bottom: 0.5em;
+}
+
+#weekly-text h3 {
+  margin-top: 1.5em;
+  margin-bottom: 0.5em;
+  padding-bottom: 0.25em;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.4);
+}
+
+#weekly-text p {
+  margin: 0.5em 0;
+}
+
+#weekly-text ul {
+  margin: 0.5em 0;
+  padding-left: 1.5em;
+}
+
+#weekly-text li {
+  margin: 0.4em 0;
+}
+
+#weekly-text li.sub {
+  margin-left: 1.5em;
+  list-style: circle;
+  font-size: 0.95em;
+  opacity: 0.85;
+}
+
+#weekly-text a {
+  color: inherit;
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+
+#weekly-text .tag {
+  display: inline-block;
+  font-size: 0.8em;
+  font-weight: bold;
+  padding: 0 0.5em;
+  margin-right: 0.3em;
+  border-radius: 4px;
+  background: rgba(128, 128, 128, 0.2);
+}
+
 /* ---------- Small phones ---------- */
 
 @media (max-width: 480px) {
