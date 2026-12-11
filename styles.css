@@ -50,9 +50,10 @@ body {
     margin: 0 auto;
     padding: 4rem 2rem;
     display: grid;
-    grid-template-columns: 1fr 1.2fr;        /* photo left, bio right */
-    align-items: center;
-    gap: 4rem;
+    grid-template-columns: minmax(0, 1fr);   /* one column: photo on top, text below */
+    justify-items: center;
+    gap: 2.5rem;
+    text-align: center;
 }
 
 /* ---------- Photo ---------- */
@@ -89,8 +90,7 @@ body {
     width: 100%;
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    padding-left: 2rem;
+    align-items: center;
 }
 
 .about-section h1 {
@@ -122,7 +122,7 @@ body {
 
 .skills {
     display: flex;
-    justify-content: flex-start;
+    justify-content: center;
     gap: 0.5rem;
     margin-top: 1.5rem;
     flex-wrap: wrap;
@@ -147,6 +147,7 @@ body {
 
 /* ---------- Social links ---------- */
 
+.social-links { justify-content: center !important; width: 100%; }
 
 .social-link {
     display: flex; align-items: center; justify-content: center;
@@ -180,12 +181,12 @@ body {
 
 /* ---------- Weekly digest ---------- */
 
-.weekly-text {
+#weekly-text {
     position: relative;
     z-index: 1;
-    width: calc(100% - 4rem);                /* same side spacing as the section above */
-    max-width: 1136px;                       /* lines up with the photo + bio row */
-    margin: 0 auto 4rem;
+    width: 100%;
+    max-width: 900px;
+    margin: 3rem auto;                       /* space above and below the digest */
     padding: 2rem 2.5rem;
     text-align: left;
     background: var(--panel-soft);
@@ -199,13 +200,13 @@ body {
     font-size: 1rem;
 }
 
-.weekly-text h2 {
+#weekly-text h2 {
     font-size: 1.6rem;
     color: var(--orange);
     margin-bottom: 0.25rem;
 }
 
-.weekly-text h3 {
+#weekly-text h3 {
     font-family: var(--font-mono);
     font-size: 0.95rem;
     color: var(--orange);
@@ -214,33 +215,33 @@ body {
     border-bottom: 2px solid var(--deep-blue);
 }
 
-.weekly-text p {
+#weekly-text p {
     opacity: 0.9;
     margin: 0.5rem 0;
 }
 
-.weekly-text ul {
+#weekly-text ul {
     margin: 0.5rem 0;
     padding-left: 1.25rem;
 }
 
-.weekly-text li {
+#weekly-text li {
     margin: 0.5rem 0;
     opacity: 0.9;
 }
 
-.weekly-text li::marker {
+#weekly-text li::marker {
     color: var(--orange);
 }
 
-.weekly-text li.sub {
+#weekly-text li.sub {
     margin: 0.2rem 0 0.2rem 1.25rem;
     list-style: circle;
     font-size: 0.9rem;
     opacity: 0.7;
 }
 
-.weekly-text a {
+#weekly-text a {
     color: var(--orange);
     text-decoration: none;
     border-bottom: 1px dotted var(--orange);
@@ -248,12 +249,12 @@ body {
     transition: var(--ease);
 }
 
-.weekly-text a:hover {
+#weekly-text a:hover {
     color: var(--lavender);
     border-bottom-color: var(--lavender);
 }
 
-.weekly-text .tag {
+#weekly-text .tag {
     display: inline-block;
     font-family: var(--font-mono);
     font-size: 0.75rem;
@@ -336,25 +337,16 @@ body {
     html, body { overflow-x: hidden; }
 
     .container {
-        grid-template-columns: minmax(0, 1fr);
         gap: 2rem;
         padding: 3rem 1rem;
-        justify-items: center;
-        text-align: center;
     }
-
-    .photo-section { justify-content: center; }
-    .about-section { align-items: center; padding-left: 0; }
-    .skills { justify-content: center; }
-    .social-links { justify-content: center !important; width: 100%; }
 
     .photo-frame { width: 250px; height: 250px; }
 
     .about-section h1 { font-size: 2rem; }
 
     #weekly-text {
-        width: calc(100% - 2rem);
-        margin: 0 auto 3rem;
+        margin: 2rem auto;
         padding: 1.5rem 1.25rem;
     }
 
