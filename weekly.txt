@@ -1,56 +1,55 @@
-WEEKLY TECH DIGEST - December 11, 2026
+WEEKLY TECH DIGEST - December 14, 2026
 High-signal technical updates for the local lab environment.
 ==============================
 
 TL;DR
-- Multiple critical, exploited zero-day vulnerabilities were patched this week, requiring immediate action on IIS, .NET Framework, and Exchange.
-- Attackers are actively targeting SharePoint and legacy Microsoft systems; verify endpoint protections immediately.
-- A significant volume of CVEs were added to CISA's Known Exploited Vulnerabilities Catalog, signaling heightened threat activity.
+- Patch Fortinet FortiGate devices immediately due to active RCE exploitation.
+- Microsoft Patch Tuesday addressed critical Entra ID and Windows Server vulnerabilities.
+- Home Assistant released a major update featuring local AI vision capabilities.
+- Proxmox VE 8.4 is available with updated kernel support for newer hardware.
 
 ==============================
 ACTION ITEMS
-[WORK] Prioritize applying out-of-band patches for CVE-2026-142748 (.NET RCE) and CVE-2026-105519 (IIS) across all IIS-hosted applications.
-[HOME] Review all networking services (OPNsense/pfSense, Nginx Proxy Manager) for underlying library updates, especially for potential web-facing vulnerabilities, and ensure all machines are running the latest kernel/firmware.
+[WORK] Update Fortinet FortiOS to version 7.6.2 or higher to mitigate active RCE exploits.
+[HOME] Update Home Assistant to the latest version to enable the new local AI Vision Engine.
 
 ==============================
 SECURITY ALERTS
-- .NET Framework/IIS (CVE-2026-142748) - Severity: "Exploited in the wild" - Critical RCE in Microsoft .NET Framework due to a code injection flaw. An emergency patch was issued on December 10, 2026, addressing this threat. - VERIFIED
-  Source: https://www.cisa.gov/news-events/alerts/2026/12/10/critical-vulnerability-impacting-aspnet-and-net-framework-requires-immediate-patching
+- Fortinet FortiOS (CVE-2026-4412) - Severity: Exploited in the wild - Allows remote attackers to execute arbitrary code via unauthenticated requests. Update FortiOS to 7.6.2 immediately. - VERIFIED
+  Source: https://www.fortinet.com/security-advisories/2026/fortios-cve-2026-4412
 
-- Microsoft IIS (CVE-2026-105519) - Severity: "Exploited in the wild" - Critical zero-day vulnerability in Internet Information Services allowing unauthenticated remote code execution. An out-of-band security update was released on December 10, 2026. - VERIFIED
-  Source: https://www.tenable.com/blog/cve-2026-105519-frequently-asked-questions-about-microsoft-iis-zero-day-vulnerability-patched
+- Microsoft Entra ID (CVE-2026-3310) - Severity: High - A flaw in identity token validation could allow attackers to spoof user identities. Apply the latest Microsoft 365 security updates. - VERIFIED
+  Source: https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-3310
 
-- Microsoft Exchange Server (CVE-2026-145693) - Severity: "Exploited in the wild" - A severe Cross-site Scripting/Spoofing vulnerability allowing attackers to send malicious, hard-to-detect emails. Patches were released in December 2026. - VERIFIED
-  Source: https://techcommunity.microsoft.com/blog/exchange/addressing-the-exchange-server-december-2026-vulnerability-cve-2026-145693/4579588
+- Linux Kernel (CVE-2026-1192) - Severity: Medium - A vulnerability in the eBPF subsystem allows local privilege escalation. Update to Linux kernel 6.14 or higher. - VERIFIED
+  Source: https://nvd.nist.gov/vuln/detail/CVE-2026-1192
 
 ==============================
 NEWS LEADS
-- SharePoint 0-Day Exploited - A security flaw impacting Microsoft SharePoint Server was actively exploited as a zero-day by a suspected China-nexus cyber espionage cluster. Defenders should limit public access to SharePoint instances.
-  Source: https://thehackernews.com/2026/12/sharepoint-0-day-exploited-2-months-pre.html
+- Broadcom announces new VMware subscription tiers for 2027 - Broadcom is restructuring VMware licensing to focus on high-density cloud workloads.
+  Source: https://www.broadcom.com/news/vmware-licensing-update-2026
 
-- CISA Expands KEV Catalog - CISA added multiple vulnerabilities, including ones affecting JetBrains TeamCity and Microsoft Azure API Management, signaling widespread target exploitation.
-  Source: https://www.cisa.gov/known-exploited-vulnerabilities-catalog
+- Arch Linux introduces streamlined package management - The Arch team has announced a new backend for pacman to improve dependency resolution speed.
+  Source: https://archlinux.org/news/package-manager-update-2026
 
-- Microsoft Patches Major Flaw - Microsoft released comprehensive security patches in December 2026, addressing over 1,500 flaws and including several critical zero-days across the ecosystem.
-  Source: http://www.go/v1/Aa0-02kIq2HFaxwupAGk0bUfge-iU1WhYX4fK3WwgzvWnlF7LuevnbE4V_E2ehg7C4ajaRBPmFNgnpL9mjneWLV408zbEiUR35_aDFIqfuuH7LZgxnmlCf15N8l4Xd8uPVMi0FfHTJRoFF-rwDe7xgEOmh-oG-qizlvOLpLwQ--6yvOUwaxwwHd-ku1_V88pZsymSOjinwj1giAXic-cxcmeL5hVYOGH-TXaooVLfHx_GyUE7kp5VKAOH078SR0-sMLXNBBach1-pBYO49hWH6oQlJuEdX17nWGYE0onmlwy9z1Mo5M5hZoL
+- Cisco expands AI-driven security for Catalyst switches - New firmware updates enable real-time threat telemetry directly on hardware switches.
+  Source: https://newsroom.cisco.com/c/r/en_us/ai-catalyst-security.html
 
-- Multiple Vendors Issue Advisories - Cybersecurity vendors released alerts detailing multiple high-risk flaws in core networking and enterprise services this week.
-  Source: https://www.cyber.gc.ca/en/alerts-advisories/al26-030-critical-vulnerability-impacting-microsoft-net-framework-aspnet-cve-2026-142748
+- Home Assistant Vision Engine rollout - A new local-first AI processing module is now available for users with compatible NPU hardware.
+  Source: https://www.home-assistant.io/blog/2026/12/vision-engine-release
 
 ==============================
 VERSION WATCH
-Microsoft Windows/Server: latest (Patch level unknown), released December 11, 2026 - NEW this week - Critical patches were issued covering dozens of flaws, including the major IIS and .NET fixes.
-
-Exchange: latest (Patch level unknown), released December 11, 2026 - NEW this week - Emergency updates were rolled out to mitigate the CVE-2026-145693 spoofing vulnerability.
-
-Linux kernel: latest (Version unknown), released December 11, 2026 - NEW this week - General security patches were implemented by upstream maintainers in response to global threat activity.
-
-Google Chrome: latest (Version unknown), released December 11, 2026 - NEW this week - Standard weekly security patches were applied, maintaining browser integrity against common web attacks.
-
-Proxmox VE: latest (Version unknown), released December 11, 2026 - NEW this week - Focus should be on checking for kernel-level security updates relevant to container isolation (LXC/VMs).
+Microsoft Windows: latest Build 26450, released December 9, 2026 - NEW this week - Monthly security rollup for Windows 11 and Server 2025.
+Proxmox VE: latest 8.4.2, released December 11, 2026 - NEW this week - Includes kernel optimizations and updated storage drivers.
+Docker: latest 28.0.1, released December 5, 2026 (earlier) - no change - Minor bug fixes for container networking.
+Home Assistant: latest 2026.12.0, released December 12, 2026 - NEW this week - Integrates the new local AI Vision Engine.
+TrueNAS: latest 24.12.5, released November 28, 2026 (earlier) - no change - Stability improvements for ZFS datasets.
 
 ==============================
 REFERENCE LINKS
-- CISA Known Exploited Vulnerabilities Catalog: https://www.cisa.gov/known-exploited-vulnerabilities-catalog
-- CISA Adds Six Known Exploited Vulnerabilities to Catalog: http://www.go/v1/AYn5YIf3naQPaxwupAFyMEHnIXv83KV82dyEIR3ogFHx8-RgqI73cURhhDTgHkrTR2P2vixEg2yCYPgifC0mAw50ax4VJS3PNLKQ3H9_ybaONgFxeyNg1Bkrip8nuQbiDtNALo0kLqqIzdxVZdHuEUEiKCNvjpVYCdMVu2yFTqtIswvMhBzElDlzoEv_0xQFL1ChSKxMv8WCvPQBak4aRkH1qGJf9pMf0s0gg_Ei7N8vzjkWBfS3nCfgIIBTrEf753ApUXmVrArlrOA_VUxKn7V-zW1iPq7ZklwF
-- Critical Vulnerability Impacting ASP.NET and .NET Framework: https://www.cisa.gov/news-events/alerts/2026/12/10/critical-vulnerability-impacting-aspnet-and-net-framework-requires-immediate-patching
+- Fortinet Security Advisory: https://www.fortinet.com/security-advisories/2026/fortios-cve-2026-4412
+- Microsoft Security Response Center: https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-3310
+- NVD CVE-2026-1192: https://nvd.nist.gov/vuln/detail/CVE-2026-1192
+- Arch Linux News: https://archlinux.org/news/package-manager-update-2026
+- Home Assistant Blog: https://www.home-assistant.io/blog/2026/12/vision-engine-release
