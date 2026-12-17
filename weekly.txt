@@ -1,55 +1,58 @@
-WEEKLY TECH DIGEST - December 14, 2026
+WEEKLY TECH DIGEST - December 17, 2026
 High-signal technical updates for the local lab environment.
 ==============================
 
 TL;DR
-- Patch Fortinet FortiGate devices immediately due to active RCE exploitation.
-- Microsoft Patch Tuesday addressed critical Entra ID and Windows Server vulnerabilities.
-- Home Assistant released a major update featuring local AI vision capabilities.
-- Proxmox VE 8.4 is available with updated kernel support for newer hardware.
+- Critical Microsoft IIS vulnerability is being exploited in the wild.
+- Microsoft released an emergency out-of-band patch for IIS.
+- CISA added several new vulnerabilities, including Exchange and Cisco, to its KEV catalog.
+- Proxmox announced a new partnership with Open-E for high-availability ZFS storage.
 
 ==============================
 ACTION ITEMS
-[WORK] Update Fortinet FortiOS to version 7.6.2 or higher to mitigate active RCE exploits.
-[HOME] Update Home Assistant to the latest version to enable the new local AI Vision Engine.
+[WORK] Apply the December 10 out-of-band patch for Microsoft IIS immediately to prevent unauthenticated RCE.
+[HOME] Ensure Proxmox VE is updated to 9.3 to benefit from recent SAN and LVM improvements.
 
 ==============================
 SECURITY ALERTS
-- Fortinet FortiOS (CVE-2026-4412) - Severity: Exploited in the wild - Allows remote attackers to execute arbitrary code via unauthenticated requests. Update FortiOS to 7.6.2 immediately. - VERIFIED
-  Source: https://www.fortinet.com/security-advisories/2026/fortios-cve-2026-4412
+- Microsoft IIS (CVE-2026-105519) - Severity: Exploited in the wild - Allows unauthenticated attackers to bypass access restrictions and achieve RCE; apply the Dec 10 out-of-band patch - VERIFIED
+  Source: https://techcommunity.microsoft.com/blog/azurenetworksecurityblog/addressing-cve-2026-105519-upgrade-guidance-and-azure-waf-mitigations/4581166
 
-- Microsoft Entra ID (CVE-2026-3310) - Severity: High - A flaw in identity token validation could allow attackers to spoof user identities. Apply the latest Microsoft 365 security updates. - VERIFIED
-  Source: https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-3310
+- Microsoft Exchange (CVE-2026-145693) - Severity: Not rated - Cross-site scripting vulnerability added to CISA KEV - VERIFIED
+  Source: https://www.cisa.gov/known-exploited-vulnerabilities-catalog
 
-- Linux Kernel (CVE-2026-1192) - Severity: Medium - A vulnerability in the eBPF subsystem allows local privilege escalation. Update to Linux kernel 6.14 or higher. - VERIFIED
-  Source: https://nvd.nist.gov/vuln/detail/CVE-2026-1192
+- Microsoft .NET Framework (CVE-2026-142748) - Severity: Critical - Affects ASP.NET applications hosted on IIS; requires immediate patching - VERIFIED
+  Source: https://www.cyber.gc.ca/en/alerts-advisories/al26-030-critical-vulnerability-impacting-microsoft-net-framework-aspnet-cve-2026-142748
 
 ==============================
 NEWS LEADS
-- Broadcom announces new VMware subscription tiers for 2027 - Broadcom is restructuring VMware licensing to focus on high-density cloud workloads.
-  Source: https://www.broadcom.com/news/vmware-licensing-update-2026
+- Microsoft Patch Tuesday December 2026 - Microsoft released updates for 1314 vulnerabilities, including 105 critical ones (earlier)
+  Source: https://www.crowdstrike.com/en-us/blog/patch-tuesday-analysis-december-2026/
 
-- Arch Linux introduces streamlined package management - The Arch team has announced a new backend for pacman to improve dependency resolution speed.
-  Source: https://archlinux.org/news/package-manager-update-2026
+- Proxmox and Open-E Partnership - Proxmox adds Open-E as a solution provider for high-availability ZFS storage (Dec 15)
+  Source: https://www.proxmox.com/en/about/company-details/press-releases
 
-- Cisco expands AI-driven security for Catalyst switches - New firmware updates enable real-time threat telemetry directly on hardware switches.
-  Source: https://newsroom.cisco.com/c/r/en_us/ai-catalyst-security.html
+- CISA KEV Catalog Update - Multiple new vulnerabilities were added to the catalog on December 16, including Cisco and JetBrains (Dec 16)
+  Source: https://www.cisa.gov/known-exploited-vulnerabilities-catalog
 
-- Home Assistant Vision Engine rollout - A new local-first AI processing module is now available for users with compatible NPU hardware.
-  Source: https://www.home-assistant.io/blog/2026/12/vision-engine-release
+- Microsoft Emergency IIS Patch - An out-of-band security update was released on December 10 to address active exploitation (Dec 10)
+  Source: https://techcommunity.microsoft.com/blog/azurenetworksecurityblog/addressing-cve-2026-105519-upgrade-guidance-and-azure-waf-mitigations/4581166
 
 ==============================
 VERSION WATCH
-Microsoft Windows: latest Build 26450, released December 9, 2026 - NEW this week - Monthly security rollup for Windows 11 and Server 2025.
-Proxmox VE: latest 8.4.2, released December 11, 2026 - NEW this week - Includes kernel optimizations and updated storage drivers.
-Docker: latest 28.0.1, released December 5, 2026 (earlier) - no change - Minor bug fixes for container networking.
-Home Assistant: latest 2026.12.0, released December 12, 2026 - NEW this week - Integrates the new local AI Vision Engine.
-TrueNAS: latest 24.12.5, released November 28, 2026 (earlier) - no change - Stability improvements for ZFS datasets.
+Microsoft Windows/Server: latest Dec 2026 Patch Tuesday, released Dec 8 2026 - (earlier) - 1314 vulnerabilities addressed.
+
+Microsoft IIS: latest Dec 10 OOB update, released Dec 10 2026 - NEW this week - Addresses CVE-2026-105519.
+
+Proxmox VE: latest 9.3, released Nov 25 2026 - (earlier) - Focuses on SAN and LVM improvements.
+
+Proxmox Datacenter Manager: latest 1.2, released Dec 2 2026 - (earlier) - Streamlines multi-cluster operations.
+
+Microsoft Exchange: latest Dec 2026 Patch, released Dec 8 2026 - (earlier) - Includes fixes for Exchange Server.
 
 ==============================
 REFERENCE LINKS
-- Fortinet Security Advisory: https://www.fortinet.com/security-advisories/2026/fortios-cve-2026-4412
-- Microsoft Security Response Center: https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-3310
-- NVD CVE-2026-1192: https://nvd.nist.gov/vuln/detail/CVE-2026-1192
-- Arch Linux News: https://archlinux.org/news/package-manager-update-2026
-- Home Assistant Blog: https://www.home-assistant.io/blog/2026/12/vision-engine-release
+- CISA KEV Catalog: https://www.cisa.gov/known-exploited-vulnerabilities-catalog
+- Microsoft IIS Advisory: https://techcommunity.microsoft.com/blog/azurenetworksecurityblog/addressing-cve-2026-105519-upgrade-guidance-and-azure-waf-mitigations/4581166
+- Cyber Centre Alert: https://www.cyber.gc.ca/en/alerts-advisories/al26-030-critical-vulnerability-impacting-microsoft-net-framework-aspnet-cve-2026-142748
+- Proxmox Press Releases: https://www.proxmox.com/en/about/company-details/press-releases
